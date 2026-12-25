@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <chrono>
+#include <ctime>
 
 #include "network.h"
 #include "io.h"
@@ -19,7 +20,7 @@ constexpr char predicted_test_labels_path[] = "../actualPredictions";
 
 int main() {
     auto start_clock = std::chrono::high_resolution_clock::now();
-    auto start_time = std::chrono::high_resolution_clock::to_time_t(start_clock);
+    auto start_time = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
     std::cerr << "Program started at " << std::ctime(&start_time);
 
     auto random_engine = std::default_random_engine(42); // NOLINT(cert-msc51-cpp)
@@ -68,7 +69,7 @@ int main() {
     predicted_test_labels_outfile.close();
 
     auto end_clock = std::chrono::high_resolution_clock::now();
-    auto end_time = std::chrono::high_resolution_clock::to_time_t(start_clock);
+    auto end_time = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
     std::chrono::duration<double> elapsed_seconds = end_clock - start_clock;
     std::cerr << "Program ended at " << std::ctime(&end_time);
     std::cerr << "Elapsed time: " << elapsed_seconds.count() << "s" << std::endl;
